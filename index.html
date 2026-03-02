@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日天氣與小占卜</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f5f7fa;
+        }
+        body { font-family: "Microsoft JhengHei", sans-serif; background: var(--bg-color); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        .date-header { color: #888; font-size: 0.9rem; margin-bottom: 5px; }
+        .temp-display { font-size: 3.5rem; font-weight: bold; color: #333; margin: 10px 0; }
+        .weather-tag { background: #e3f2fd; color: var(--primary-color); padding: 5px 15px; border-radius: 20px; font-weight: bold; }
+        
+        .divination-box { margin-top: 25px; padding-top: 20px; border-top: 1px dashed #ddd; text-align: left; }
+        .div-title { font-weight: bold; color: #e67e22; margin-bottom: 10px; display: flex; align-items: center; }
+        .div-content { font-size: 0.95rem; color: #555; line-height: 1.6; }
+        .lucky-item { margin-top: 10px; font-size: 0.85rem; background: #fff9f0; padding: 8px; border-radius: 8px; border: 1px solid #ffeaa7; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="date-header" id="currentDate">2026 / 03 / 02</div>
+    <div class="weather-tag">今日天氣：多雲</div>
+    <div class="temp-display">24°C</div>
+    
+    <div class="divination-box">
+        <div class="div-title">🔮 今日天氣占卜</div>
+        <div id="fortune-content" class="div-content">
+            </div>
+        <div id="lucky-item" class="lucky-item">
+            </div>
+    </div>
+</div>
+
+<script>
+    // 取得當前日期顯示
+    const now = new Date();
+    document.getElementById('currentDate').innerText = `${now.getFullYear()} / ${String(now.getMonth() + 1).padStart(2, '0')} / ${String(now.getDate()).padStart(2, '0')}`;
+
+    // 占卜模板資料庫
+    const templates = [
+        {
+            condition: "多雲時晴",
+            fortune: "目前的雲層代表著轉機。雖然有些事情還看不透，但陽光即將露臉，維持現狀就是最好的策略。",
+            lucky: "🍀 幸運物：熱拿鐵"
+        },
+        {
+            condition: "陰天轉雨",
+            fortune: "空氣濕度增加，感性也隨之升溫。適合處理需要創意與情感連結的工作，記得聽從直覺。",
+            lucky: "🍀 幸運物：淺藍色文具"
+        },
+        {
+            condition: "微風清爽",
+            fortune: "運勢伴隨風向流動。今日適合主動聯繫老友或開啟新的計畫，會有意想不到的協助出現。",
+            lucky: "🍀 幸運物：銀色飾品"
+        }
+    ];
+
+    // 根據小時自動選擇一個占卜模板（或是用 Math.random() 隨機）
+    const index = now.getHours() % templates.length;
+    const todayFortune = templates[index];
+
+    // 渲染內容
+    document.getElementById('fortune-content').innerText = todayFortune.fortune;
+    document.getElementById('lucky-item').innerText = todayFortune.lucky;
+</script>
+
+</body>
+</html>
